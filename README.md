@@ -5,8 +5,11 @@ mengirimkannya ke *smartphone* (Android) melalui **Bluetooth Low Energy (BLE)**,
 dengan penyimpanan lokal SQLite, pola *store-and-forward*, dan **konfirmasi
 penerimaan (ACK) per batch**.
 
-Repositori ini merupakan artefak pendukung penelitian (target publikasi jurnal
-terindeks SINTA 2). Dokumentasi disusun agar eksperimen dapat **direproduksi**.
+Repositori ini merupakan artefak pendukung artikel *Reliable Heart Rate Data
+Transmission by Smartwatch over Bluetooth Low Energy: A Store-and-Forward with
+Acknowledgement Scheme* (Indonesian Journal of Electronics, Electromedical
+Engineering, and Medical Informatics, IJEEEMI; diterima untuk terbit).
+Dokumentasi disusun agar eksperimen dapat **direproduksi**.
 
 ## Arsitektur
 
@@ -44,6 +47,7 @@ yang dipecah menjadi frame sesuai MTU:
 | [`basic_sensor_heart_rate_interval_sqflite_ble/`](basic_sensor_heart_rate_interval_sqflite_ble/) | Watch — pembaca sensor + BLE peripheral | Flutter (`flutter_bloc`) + Kotlin (native GATT) | [README](basic_sensor_heart_rate_interval_sqflite_ble/README.md) |
 | [`heart_rate_phone_receiver/`](heart_rate_phone_receiver/) | Smartphone — penerima BLE central | Flutter (`flutter_blue_plus`, `flutter_bloc`) | [README](heart_rate_phone_receiver/README.md) |
 | [`sesi/`](sesi/) | Data mentah eksperimen terkendali (CSV, log, ringkasan per sesi) | — | [README](sesi/README.md) |
+| Berkas CSV di folder utama | Data uji lapangan 23 Juni–5 Juli 2026 (lihat bagian *Data uji lapangan*) | — | — |
 
 ## Alur kerja singkat
 
@@ -88,14 +92,30 @@ Versi yang berjalan tercatat di log pada awal tiap sesi
   `batch_id`, percobaan, jumlah pending, tersimpan, duplikat, status, latensi ACK,
   sisa backlog, waktu pemulihan).
 
+## Data uji lapangan
+
+Ekspor basis data dari lima sesi lapangan (23 Juni–5 Juli 2026) yang dilaporkan
+pada bagian *Delivery Ratio* sampai *Store-and-Forward Backfill Limitation*.
+
+| Berkas | Isi |
+|--------|-----|
+| `watch.csv`, `phone.csv` | Sesi 1, 23 Juni 06:38–07:15 (versi awal) |
+| `watch-2026-06-28.csv`, `phone-2026-06-28.csv` | Seluruh rekaman Juni, 23–28 Juni (45.446 baris watch, termasuk periode tidak dikenakan) |
+| `2026-07-05_watch_hr_20260705_233035.csv` | Ekspor watch di tengah Sesi 5 pukul 23:30:35 (1.405 record, 151 masih `synced = 0`) |
+| `2026-07-05_watch_hr_20260705_234006.csv`, `M2101K6G_2026-07-05_phone_hr_20260705_234520.csv` | Sesi 5, 5 Juli (versi revisi; 1.976 record watch, 1.974 diterima ponsel) |
+| `Log 2026-06-06 15_54_06.txt` | Log nRF Connect saat uji fungsional awal; alamat Bluetooth disamarkan |
+
+Data lapangan direkam dengan protokol awal: identitas record masih berupa
+timestamp, sehingga pencocokan watch ↔ ponsel pada berkas ini memakai `time_ms`.
+
 ## Lingkungan pengembangan (diuji)
 
 | Komponen | Versi |
 |----------|-------|
-| Flutter | 3.47.8 (stable) |
+| Flutter | 3.41.4 (stable) |
 | Dart SDK | ^3.11.1 |
 | Target | Android (Wear OS untuk watch), Android 12+ direkomendasikan |
-| Perangkat eksperimen | Samsung Galaxy Watch4 (SM-R860) + Xiaomi Redmi Note 10 (M2101K6G) |
+| Perangkat eksperimen | Samsung Galaxy Watch4 (SM-R860, Wear OS) + Xiaomi Redmi Note 10 Pro (M2101K6G, Android 13) |
 
 > BLE **tidak dapat diemulasikan**. Pengujian fungsional & pengumpulan data
 > harus dilakukan pada **dua perangkat fisik** (smartwatch + smartphone).

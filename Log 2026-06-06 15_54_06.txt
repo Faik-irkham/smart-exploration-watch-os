@@ -1,9 +1,9 @@
 nRF Connect, 2026-06-06
-HealthKu-W4 (98:0D:6F:D4:02:5E)
-V	15:18:16.833	Connecting to 98:0D:6F:D4:02:5E...
+HealthKu-W4 (PERANGKAT-02)
+V	15:18:16.833	Connecting to PERANGKAT-02...
 D	15:18:16.834	gatt = device.connectGatt(autoConnect = false, TRANSPORT_LE, preferred PHY = LE 1M)
 D	15:18:16.849	[Callback] Connection state changed with status: 0 and new state: CONNECTED (2)
-I	15:18:16.849	Connected to 98:0D:6F:D4:02:5E
+I	15:18:16.849	Connected to PERANGKAT-02
 D	15:18:16.850	wait(1600ms)
 I	15:18:16.852	MTU changed to: 185
 D	15:18:16.853	wait(1600ms)

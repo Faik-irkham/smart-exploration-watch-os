@@ -3,7 +3,7 @@
 Data mentah dua belas sesi yang dilaporkan pada subbagian *Controlled Evaluation
 of the Acknowledgement Decision*. Direkam 12–14 Agustus 2026 pada satu pasang
 perangkat: smartwatch Samsung Galaxy Watch4 (SM-R860, Wear OS) dan smartphone
-Xiaomi Redmi Note 10 (M2101K6G, Android).
+Xiaomi Redmi Note 10 Pro (M2101K6G, Android 13).
 
 ## Rancangan
 
